@@ -4,8 +4,8 @@
   "name": "CallVault",
   "colors": {
     "primary": "#FF8800",
-    "light": "#FFEB00",
-    "dark": "#FF3D00"
+    "light": "#FFAA33",
+    "dark": "#E67700"
   },
   "favicon": "/favicon.svg",
   "navigation": {
@@ -22,56 +22,39 @@
             ]
           },
           {
-            "group": "Core Features",
+            "group": "Features",
             "pages": [
-              "features/meeting-intelligence",
-              "features/profits-framework",
-              "features/content-generation",
-              "features/workspaces"
+              "features/transcript-library",
+              "features/fathom-sync",
+              "features/ai-chat",
+              "features/folders-tags"
             ]
           },
           {
-            "group": "Using CallVault",
+            "group": "How-To Guides",
             "pages": [
-              "guides/analyzing-calls",
-              "guides/generating-content",
-              "guides/organizing-transcripts",
-              "guides/search-and-filters"
+              "guides/syncing-calls",
+              "guides/organizing-calls",
+              "guides/using-chat",
+              "guides/settings"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Support",
-          "href": "mailto:support@callvault.com",
-          "icon": "envelope"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
     "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "dark": "/logo/dark.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:support@callvault.com"
-      }
-    ],
     "primary": {
       "type": "button",
       "label": "Open CallVault",
-      "href": "https://app.callvault.com"
+      "href": "https://app.callvaultai.com"
     }
   },
   "footer": {
-    "socials": {
-      "linkedin": "https://linkedin.com/company/callvault"
-    }
+    "socials": {}
   }
 }

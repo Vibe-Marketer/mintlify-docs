@@ -1,95 +1,150 @@
 ---
 title: Connecting Fathom
-description: Link your Fathom account to automatically sync meeting transcripts
+description: Complete guide to linking your Fathom account
 icon: link
 ---
 
 # Connecting Fathom
 
-CallVault integrates with Fathom to automatically import your meeting transcripts. This guide walks you through the connection process.
+CallVault integrates with [Fathom](https://fathom.video) to import your meeting transcripts. This guide covers everything about the connection.
 
-## What is Fathom?
+## Overview
 
-[Fathom](https://fathom.video) is an AI meeting assistant that records, transcribes, and summarizes your video calls. CallVault uses Fathom's transcripts as the foundation for deeper analysis and content generation.
+CallVault connects to Fathom in two ways:
 
-## Connecting Your Account
+1. **API Key** - Lets CallVault fetch your existing meetings on demand
+2. **Webhook** - Automatically sends new calls to CallVault as they complete
 
-<Steps>
-  <Step title="Open Integration Settings">
-    In CallVault, navigate to **Settings** > **Integrations**.
-  </Step>
-  <Step title="Click Connect Fathom">
-    Find the Fathom integration card and click **Connect**.
-  </Step>
-  <Step title="Authorize Access">
-    You'll be redirected to Fathom. Log in if needed, then click **Authorize** to grant CallVault access to your meeting data.
-  </Step>
-  <Step title="Return to CallVault">
-    After authorization, you'll be redirected back to CallVault. Your connection status will show as **Connected**.
-  </Step>
-</Steps>
+Both are configured during the Setup Wizard when you first log in.
 
-## Initial Sync
+## The Setup Wizard
 
-After connecting, CallVault will automatically sync your existing Fathom meetings:
+When you log into CallVault for the first time (or if Fathom isn't connected), the Setup Wizard appears automatically.
 
-- **Recent meetings** (last 30 days) sync first
-- **Older meetings** sync in the background
-- **New meetings** sync automatically within minutes of recording
+### Step 1: Get Your Fathom API Key
 
-<Info>
-The initial sync time depends on how many meetings you have. A few dozen meetings typically sync in under a minute; hundreds of meetings may take several minutes.
-</Info>
+1. Log into [Fathom](https://fathom.video)
+2. Go to **Settings** (gear icon)
+3. Find the **API** or **Integrations** section
+4. Copy your **API Key**
 
-## Sync Status
+<Warning>
+Keep your API key secure. It grants access to your Fathom recordings.
+</Warning>
 
-You can monitor sync status in several places:
+### Step 2: Get Your Webhook Secret
 
-- **Top bar indicator**: Shows when a sync is in progress
-- **Transcripts page**: New transcripts appear as they're synced
-- **Settings > Integrations**: Shows last sync time and status
+In the same Fathom settings area:
 
-## Manual Sync
+1. Find the **Webhooks** section
+2. Copy or generate a **Webhook Secret**
 
-If you need to trigger a manual sync:
+This secret is used to verify that webhook calls are legitimately from Fathom.
 
-1. Go to **Settings** > **Integrations**
-2. Find the Fathom integration
-3. Click **Sync Now**
+### Step 3: Configure the Webhook in Fathom
+
+CallVault will display a webhook URL that looks like:
+```
+https://your-supabase-project.supabase.co/functions/v1/webhook
+```
+
+In Fathom's webhook settings:
+
+1. Add this URL as a new webhook endpoint
+2. Select which events to send:
+   - **My Recordings** - When calls complete
+   - **Transcripts** - When transcripts are ready
+   - **Summaries** - When AI summaries generate
+   - **Actions** - When action items are extracted
 
 <Tip>
-Manual sync is useful if you've just finished a meeting and want to analyze it immediately.
+We recommend enabling at least **My Recordings** and **Transcripts** for full functionality.
 </Tip>
+
+### Step 4: OAuth (Optional)
+
+If you have OAuth access, CallVault can:
+- Automatically create the webhook in Fathom
+- Refresh credentials when they expire
+- Simplify the setup process
+
+During the wizard, you can choose to authorize via OAuth instead of manually entering credentials.
+
+## Verifying Your Connection
+
+After setup, check your connection status:
+
+1. Go to **Settings** > **Integrations**
+2. Look for the Fathom connection card
+3. Status should show **Connected**
+
+You can also click **Test Connection** to verify the API key works.
+
+## Syncing Calls
+
+### Manual Sync
+
+1. Go to the main **Transcripts** page
+2. Click the **SYNC** tab
+3. Set an optional date range
+4. Click **Fetch Unsynced** to see available meetings
+5. Select calls and click **Sync**
+
+### Automatic Sync
+
+Once the webhook is configured:
+- New calls appear in CallVault automatically
+- Typically within 1-5 minutes of completing in Fathom
+- No manual action required
+
+## Managing Your Connection
+
+### Updating Credentials
+
+1. Go to **Settings** > **Integrations**
+2. Click **Edit** on the Fathom connection
+3. Update your API Key or Webhook Secret
+4. Save changes
+
+### Disconnecting
+
+To disconnect Fathom:
+
+1. Go to **Settings** > **Integrations**
+2. Click **Disconnect** on the Fathom card
+3. Confirm the action
+
+<Info>
+Disconnecting stops future syncs but keeps your already-synced calls in CallVault.
+</Info>
 
 ## Troubleshooting
 
-### Meetings Not Appearing
+### Calls Not Syncing Automatically
 
-If your meetings aren't syncing:
+1. Verify the webhook URL is correct in Fathom
+2. Check that the Webhook Secret matches
+3. Ensure the right events are enabled in Fathom
+4. Try a manual sync to test the API key
 
-1. **Check connection status** in Settings > Integrations
-2. **Verify Fathom** has the recording (log into Fathom directly)
-3. **Wait a few minutes** - new meetings may take up to 5 minutes to sync
-4. **Try manual sync** using the Sync Now button
+### "Invalid API Key" Error
 
-### Connection Lost
+1. Regenerate your API key in Fathom
+2. Update it in CallVault Settings > Integrations
+3. Try syncing again
 
-If your Fathom connection shows as disconnected:
+### Webhook Not Receiving Events
 
-1. Click **Reconnect** in Settings > Integrations
-2. Re-authorize access in Fathom
-3. Your meetings will resume syncing automatically
+1. Check Fathom's webhook delivery logs (if available)
+2. Verify the webhook URL is exactly as shown in CallVault
+3. Ensure your Fathom plan supports webhooks
 
-### Still Having Issues?
+## AI Knowledge Base
 
-Contact our support team at [support@callvault.com](mailto:support@callvault.com) with:
-- Your CallVault account email
-- A description of the issue
-- Any error messages you're seeing
+CallVault can index your transcripts for smarter AI search:
 
-## Privacy & Data
+1. Go to **Settings** > **Integrations**
+2. Find **AI Knowledge Base Status**
+3. Click **Index Transcripts** to process your calls
 
-- CallVault only accesses transcript data from Fathom
-- Your meeting recordings remain in Fathom
-- You can disconnect at any time in Settings > Integrations
-- Disconnecting removes future sync; existing data remains until you delete it
+This enables semantic search in the AI Chat feature.

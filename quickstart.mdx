@@ -1,80 +1,97 @@
 ---
 title: Quickstart
-description: Get started with CallVault in under 5 minutes
+description: Get CallVault set up in under 5 minutes
 icon: rocket
 ---
 
 # Quickstart
 
-Get CallVault set up and start turning your meetings into actionable content.
+Get your Fathom calls syncing into CallVault in just a few steps.
 
 ## Prerequisites
 
-Before you begin, make sure you have:
+- A [Fathom](https://fathom.video) account with recorded meetings
+- Access to your Fathom account settings (for API credentials)
 
-- A CallVault account ([sign up here](https://app.callvault.com/signup))
-- A Fathom account with recorded meetings
-
-## Step 1: Sign Up and Log In
+## Step 1: Create Your Account
 
 <Steps>
-  <Step title="Create Your Account">
-    Visit [app.callvault.com](https://app.callvault.com) and create your account using your email address.
+  <Step title="Visit CallVault">
+    Go to [app.callvaultai.com](https://app.callvaultai.com)
   </Step>
-  <Step title="Verify Your Email">
-    Check your inbox for a verification email and click the confirmation link.
+  <Step title="Sign Up">
+    Click **Sign Up** and create an account with your email or Google
   </Step>
-  <Step title="Log In">
-    Return to CallVault and log in with your credentials.
+  <Step title="Verify Email">
+    If using email signup, check your inbox and click the verification link
   </Step>
 </Steps>
 
 ## Step 2: Connect Fathom
 
-Once logged in, connect your Fathom account to start syncing your meeting transcripts.
+After logging in, the **Fathom Setup Wizard** will appear automatically.
 
 <Steps>
-  <Step title="Navigate to Settings">
-    Click on **Settings** in the sidebar, then select the **Integrations** tab.
+  <Step title="Welcome Screen">
+    The wizard explains what you'll need. Click **Continue**.
   </Step>
-  <Step title="Connect Fathom">
-    Click **Connect Fathom** and authorize CallVault to access your Fathom recordings.
+  <Step title="Enter Credentials">
+    You'll need your Fathom **API Key** and **Webhook Secret**.
+
+    To find these in Fathom:
+    1. Go to [Fathom Settings](https://fathom.video/settings)
+    2. Navigate to **Integrations** or **API**
+    3. Copy your API Key
+    4. Generate or copy your Webhook Secret
   </Step>
-  <Step title="Sync Your Meetings">
-    Your existing meetings will begin syncing automatically. New meetings will sync within minutes of being recorded.
+  <Step title="Configure Webhook">
+    CallVault will show you a webhook URL to add in Fathom.
+
+    In Fathom's webhook settings, add this URL and select the events you want to sync (Recordings, Transcripts, Summaries).
+  </Step>
+  <Step title="Complete Setup">
+    Click **Complete Setup** to finish the wizard.
   </Step>
 </Steps>
 
 <Tip>
-The initial sync may take a few minutes depending on how many meetings you have. You'll see a progress indicator in the top bar.
+If you have OAuth access to Fathom, the wizard can auto-configure the webhook for you.
 </Tip>
 
-## Step 3: Explore Your First Call
+## Step 3: Sync Your Calls
 
-Once your meetings are synced:
+Once connected:
 
-1. Go to **Transcripts** in the sidebar
-2. Click on any meeting to view its details
-3. Explore the **Insights** tab to see extracted quotes, pain points, and opportunities
-4. Try the **Generate** button to create a follow-up email
+1. Go to the **SYNC** tab in the Transcripts page
+2. You'll see a list of your Fathom meetings
+3. Select the calls you want to import
+4. Click **Sync Selected** (or sync all)
 
-## What's Next?
+<Info>
+New calls from Fathom will sync automatically via the webhook you configured.
+</Info>
+
+## Step 4: Explore Your Library
+
+After syncing:
+
+- **TRANSCRIPTS tab** - View all your synced calls in a sortable table
+- **Click any call** - Open the detail dialog to see the full transcript
+- **ANALYTICS tab** - See basic stats about your call library
+
+## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Understanding PROFITS" icon="chart-line" href="/features/profits-framework">
-    Learn how CallVault categorizes insights from your calls
+  <Card title="Organize with Folders" icon="folder" href="/guides/organizing-calls">
+    Create folders and tags to categorize your calls
   </Card>
-  <Card title="Generating Content" icon="pen-nib" href="/guides/generating-content">
-    Create emails, social posts, and more from your meetings
+  <Card title="Use AI Chat" icon="message-bot" href="/guides/using-chat">
+    Ask questions about your transcripts
   </Card>
-  <Card title="Organizing Transcripts" icon="folder" href="/guides/organizing-transcripts">
-    Use workspaces and folders to organize your calls
+  <Card title="Fathom Integration Details" icon="link" href="/connecting-fathom">
+    Full guide to the Fathom connection
   </Card>
-  <Card title="Search & Filters" icon="magnifying-glass" href="/guides/search-and-filters">
-    Find exactly what you're looking for across all your calls
+  <Card title="Settings & Configuration" icon="gear" href="/guides/settings">
+    Customize your CallVault experience
   </Card>
 </CardGroup>
-
-## Need Help?
-
-If you run into any issues during setup, reach out to our support team at [support@callvault.com](mailto:support@callvault.com).

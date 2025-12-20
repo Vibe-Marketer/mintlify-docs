@@ -1,43 +1,149 @@
-# Mintlify Starter Kit
+# CallVault Documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+Documentation site for CallVault - Every Call Becomes a Conversion Asset.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+Built with [Mintlify](https://mintlify.com).
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
-
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
+## Documentation Structure
 
 ```
-npm i -g mint
+mintlify-docs/
+├── docs.json                    # Main configuration
+├── index.mdx                    # Landing page
+├── quickstart.mdx               # Getting started guide
+├── connecting-fathom.mdx        # Fathom integration setup
+├── features/
+│   ├── meeting-intelligence.mdx # AI analysis feature
+│   ├── profits-framework.mdx    # PROFITS insight categories
+│   ├── content-generation.mdx   # Content creation feature
+│   └── workspaces.mdx           # Organization feature
+├── guides/
+│   ├── analyzing-calls.mdx      # How to analyze calls
+│   ├── generating-content.mdx   # How to generate content
+│   ├── organizing-transcripts.mdx # Organization strategies
+│   └── search-and-filters.mdx   # Search functionality
+└── logo/
+    ├── light.svg                # Light mode logo
+    └── dark.svg                 # Dark mode logo
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## Local Development
 
+### Prerequisites
+
+- Node.js 19 or higher
+- npm
+
+### Setup
+
+1. Install the Mintlify CLI:
+   ```bash
+   npm i -g mint
+   ```
+
+2. Run the development server:
+   ```bash
+   mint dev
+   ```
+
+3. View at `http://localhost:3000`
+
+### Making Changes
+
+1. Edit `.mdx` files to update content
+2. Edit `docs.json` to change navigation or settings
+3. Changes auto-reload in the browser
+
+## Deployment
+
+### Option 1: Mintlify Dashboard (Recommended)
+
+1. Go to [dashboard.mintlify.com](https://dashboard.mintlify.com)
+2. Sign in or create an account (free Hobby plan available)
+3. Click "New Project"
+4. Connect your GitHub repository
+5. Select this repository and branch
+6. Configure your custom domain (optional)
+7. Click "Deploy"
+
+Changes pushed to the main branch will auto-deploy.
+
+### Option 2: GitHub App
+
+1. Install the [Mintlify GitHub App](https://dashboard.mintlify.com/settings/organization/github-app)
+2. Authorize access to this repository
+3. Push changes to the default branch
+4. Deployment happens automatically
+
+## Configuration
+
+### docs.json
+
+Main settings file controlling:
+- **name**: Site name ("CallVault")
+- **colors**: Brand colors (orange theme)
+- **navigation**: Page structure and tabs
+- **logo**: Light/dark mode logos
+- **navbar**: Top navigation links
+- **footer**: Social links
+
+### Adding New Pages
+
+1. Create a new `.mdx` file
+2. Add frontmatter (title, description, icon)
+3. Add the page path to `docs.json` navigation
+4. Restart dev server if needed
+
+### Updating Navigation
+
+Edit the `navigation` section in `docs.json`:
+
+```json
+{
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["index", "quickstart", "new-page"]
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
-mint dev
+
+## Free Plan Limits
+
+The Mintlify Hobby (free) plan includes:
+- 1 editor seat
+- Custom domain support
+- Full documentation platform
+- Web editor for quick changes
+- Basic analytics
+
+Note: AI features (Assistant, Writing agent) require the Pro plan.
+
+## Troubleshooting
+
+### Dev server not starting
+```bash
+mint update
 ```
 
-View your local preview at `http://localhost:3000`.
+### Page showing 404
+- Verify the page is listed in `docs.json` navigation
+- Check file path matches navigation path
 
-## Publishing changes
+### Styling issues
+- Clear browser cache
+- Restart dev server: `Ctrl+C` then `mint dev`
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+## Resources
 
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+- [Mintlify Documentation](https://mintlify.com/docs)
+- [MDX Components](https://mintlify.com/docs/components)
+- [Configuration Reference](https://mintlify.com/docs/settings)

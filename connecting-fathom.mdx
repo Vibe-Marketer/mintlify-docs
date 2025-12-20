@@ -1,0 +1,95 @@
+---
+title: Connecting Fathom
+description: Link your Fathom account to automatically sync meeting transcripts
+icon: link
+---
+
+# Connecting Fathom
+
+CallVault integrates with Fathom to automatically import your meeting transcripts. This guide walks you through the connection process.
+
+## What is Fathom?
+
+[Fathom](https://fathom.video) is an AI meeting assistant that records, transcribes, and summarizes your video calls. CallVault uses Fathom's transcripts as the foundation for deeper analysis and content generation.
+
+## Connecting Your Account
+
+<Steps>
+  <Step title="Open Integration Settings">
+    In CallVault, navigate to **Settings** > **Integrations**.
+  </Step>
+  <Step title="Click Connect Fathom">
+    Find the Fathom integration card and click **Connect**.
+  </Step>
+  <Step title="Authorize Access">
+    You'll be redirected to Fathom. Log in if needed, then click **Authorize** to grant CallVault access to your meeting data.
+  </Step>
+  <Step title="Return to CallVault">
+    After authorization, you'll be redirected back to CallVault. Your connection status will show as **Connected**.
+  </Step>
+</Steps>
+
+## Initial Sync
+
+After connecting, CallVault will automatically sync your existing Fathom meetings:
+
+- **Recent meetings** (last 30 days) sync first
+- **Older meetings** sync in the background
+- **New meetings** sync automatically within minutes of recording
+
+<Info>
+The initial sync time depends on how many meetings you have. A few dozen meetings typically sync in under a minute; hundreds of meetings may take several minutes.
+</Info>
+
+## Sync Status
+
+You can monitor sync status in several places:
+
+- **Top bar indicator**: Shows when a sync is in progress
+- **Transcripts page**: New transcripts appear as they're synced
+- **Settings > Integrations**: Shows last sync time and status
+
+## Manual Sync
+
+If you need to trigger a manual sync:
+
+1. Go to **Settings** > **Integrations**
+2. Find the Fathom integration
+3. Click **Sync Now**
+
+<Tip>
+Manual sync is useful if you've just finished a meeting and want to analyze it immediately.
+</Tip>
+
+## Troubleshooting
+
+### Meetings Not Appearing
+
+If your meetings aren't syncing:
+
+1. **Check connection status** in Settings > Integrations
+2. **Verify Fathom** has the recording (log into Fathom directly)
+3. **Wait a few minutes** - new meetings may take up to 5 minutes to sync
+4. **Try manual sync** using the Sync Now button
+
+### Connection Lost
+
+If your Fathom connection shows as disconnected:
+
+1. Click **Reconnect** in Settings > Integrations
+2. Re-authorize access in Fathom
+3. Your meetings will resume syncing automatically
+
+### Still Having Issues?
+
+Contact our support team at [support@callvault.com](mailto:support@callvault.com) with:
+- Your CallVault account email
+- A description of the issue
+- Any error messages you're seeing
+
+## Privacy & Data
+
+- CallVault only accesses transcript data from Fathom
+- Your meeting recordings remain in Fathom
+- You can disconnect at any time in Settings > Integrations
+- Disconnecting removes future sync; existing data remains until you delete it

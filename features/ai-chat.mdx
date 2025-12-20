@@ -47,6 +47,17 @@ Click **Add context** to attach specific calls to your question:
 2. Select one or more calls
 3. The AI will focus its answers on those transcripts
 
+### @ Mentions
+
+You can also use **@** in the input box to quickly attach calls:
+
+1. Type **@** in your message
+2. An autocomplete menu appears with your calls
+3. Select a call to attach it as context
+4. Continue typing your question
+
+This is faster than using the Add Context button when you know the call name.
+
 ## Example Questions
 
 The AI can answer questions like:
@@ -81,21 +92,50 @@ For best results, index your transcripts first. Go to Settings > Integrations an
 
 ## Model Selection
 
-Click the model selector (shows "OpenAI: GPT-4o-mini" by default) to:
+Click the model selector to choose which AI model powers your chat.
 
-- See available AI models
-- Switch between models
-- Some models may require API key configuration in Settings
+### Available Models
 
-## Session Persistence
+| Model | Best For |
+|-------|----------|
+| **GPT-4o-mini** | Fast responses, everyday questions (default) |
+| **GPT-4.1** | Higher quality, complex analysis |
+| **Claude 3.5 Sonnet** | Best quality, nuanced understanding |
 
-Conversations are saved automatically:
+### Choosing a Model
 
-- Close the tab and come back later
-- Your full history is preserved
-- Continue where you left off
+- **Speed over quality** - Use GPT-4o-mini for quick lookups
+- **Important analysis** - Use GPT-4.1 or Claude for detailed work
+- **Complex questions** - Claude 3.5 Sonnet often gives the best answers
 
-Sessions appear in the left sidebar with auto-generated titles.
+You can change models mid-conversation. Your chat history is preserved.
+
+<Info>
+You can set a default model in **Settings** > **AI**. Add your own API key to use your own quota.
+</Info>
+
+## Session Management
+
+Conversations are saved automatically and appear in the left sidebar.
+
+### Session Features
+
+- **Auto-save** - Close the tab and come back later; your history is preserved
+- **Auto-titles** - Sessions get titles based on your first message
+- **Pin sessions** - Keep important conversations at the top of your list
+- **Archive sessions** - Hide old conversations without deleting them
+- **Delete sessions** - Remove conversations you no longer need
+
+### Managing Sessions
+
+Right-click on a session in the sidebar (or use the menu) to:
+- Pin/unpin the session
+- Archive/unarchive the session
+- Delete the session
+
+<Tip>
+Pin sessions for ongoing projects or clients you reference frequently. Archive completed topics to keep your sidebar clean.
+</Tip>
 
 ## Tips for Better Results
 

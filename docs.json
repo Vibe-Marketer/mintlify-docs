@@ -27,6 +27,7 @@
             "group": "Features",
             "pages": [
               "features/transcript-library",
+              "features/analytics",
               "features/fathom-sync",
               "features/ai-chat",
               "features/folders-tags"
@@ -37,8 +38,17 @@
             "pages": [
               "guides/syncing-calls",
               "guides/organizing-calls",
+              "guides/editing-transcripts",
+              "guides/exporting",
               "guides/using-chat",
               "guides/settings"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "faq",
+              "troubleshooting"
             ]
           }
         ]

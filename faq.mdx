@@ -1,0 +1,212 @@
+---
+title: FAQ
+description: Frequently asked questions about CallVault
+icon: circle-question
+---
+
+# Frequently Asked Questions
+
+Quick answers to common questions about CallVault.
+
+## General
+
+<AccordionGroup>
+  <Accordion title="What is CallVault?">
+    CallVault is an AI-powered conversation vault that captures, organizes, and makes searchable all your important business calls. It integrates with Fathom to automatically import your meeting transcripts and lets you query them with natural language AI.
+  </Accordion>
+
+  <Accordion title="Who is CallVault for?">
+    CallVault is built for founder-led, call-heavy businesses:
+    - **Coaches & Consultants** who want to reference past client conversations
+    - **Agencies** who need a clear record of what was promised and decided
+    - **Service Businesses** who live on calls and need answers fast
+  </Accordion>
+
+  <Accordion title="Is there a free plan?">
+    CallVault offers a free tier to get started. Check the Billing section in Settings for current plan details and upgrade options.
+  </Accordion>
+
+  <Accordion title="What recording tools does CallVault support?">
+    Currently, CallVault integrates with **Fathom**. Zoom and Google Meet direct integrations are on the roadmap. See [Coming Soon](/coming-soon) for details.
+  </Accordion>
+</AccordionGroup>
+
+## Getting Started
+
+<AccordionGroup>
+  <Accordion title="How do I get my calls into CallVault?">
+    1. Connect your Fathom account in the Setup Wizard
+    2. Go to the SYNC tab on the Transcripts page
+    3. Fetch and sync your existing calls
+    4. New calls sync automatically via webhook
+
+    See [Quickstart](/quickstart) for full details.
+  </Accordion>
+
+  <Accordion title="Do I need a Fathom account?">
+    Yes, currently CallVault requires Fathom for call recording and transcription. Fathom handles the recording; CallVault handles the organization, search, and AI.
+  </Accordion>
+
+  <Accordion title="How long does syncing take?">
+    Individual calls sync in seconds. Larger batch imports (50+ calls) may take a few minutes. You can monitor progress in the SYNC tab.
+  </Accordion>
+
+  <Accordion title="Will my existing Fathom calls import?">
+    Yes. Use the SYNC tab to fetch and import your historical calls from Fathom. You can import everything or select specific date ranges.
+  </Accordion>
+</AccordionGroup>
+
+## AI Chat
+
+<AccordionGroup>
+  <Accordion title="How does AI Chat work?">
+    AI Chat uses semantic search to find relevant parts of your transcripts, then uses AI (GPT-4 or Claude) to formulate answers. It cites sources so you can verify the information.
+  </Accordion>
+
+  <Accordion title="Why can't the AI find something I know is in a call?">
+    A few possibilities:
+    - The call may not be indexed yet (go to Settings > AI to index transcripts)
+    - Try broader search terms
+    - Remove filters that might be excluding the call
+    - The call may have synced recently and needs time to process
+  </Accordion>
+
+  <Accordion title="What AI models are available?">
+    CallVault supports:
+    - **GPT-4o-mini** - Fast and economical (default)
+    - **GPT-4.1** - Higher quality responses
+    - **Claude 3.5 Sonnet** - Best quality for complex questions
+
+    Change models in the Chat interface or in Settings > AI.
+  </Accordion>
+
+  <Accordion title="Can I use my own OpenAI API key?">
+    Yes. Go to Settings > AI to add your own API key. This lets you use your own quota for Chat queries.
+  </Accordion>
+
+  <Accordion title="Are my conversations with the AI saved?">
+    Yes. Chat sessions are automatically saved and appear in the left sidebar. You can continue any conversation where you left off.
+  </Accordion>
+</AccordionGroup>
+
+## Organization
+
+<AccordionGroup>
+  <Accordion title="What's the difference between folders and tags?">
+    **Folders** are for grouping calls into one category (a call can only be in one folder). Use folders for clients, projects, or time periods.
+
+    **Tags** are for cross-cutting attributes (a call can have many tags). Use tags for call types (demo, support), outcomes (won, lost), or topics.
+  </Accordion>
+
+  <Accordion title="How many folders/tags can I create?">
+    There's no practical limit. Create as many as you need to stay organized.
+  </Accordion>
+
+  <Accordion title="Can I set up automatic tagging?">
+    Yes. Go to the Sorting & Tagging page (click your avatar > Sorting & Tagging) to create rules that automatically tag calls based on title patterns.
+  </Accordion>
+
+  <Accordion title="Can I move calls between folders?">
+    Yes. Drag and drop calls onto folders in the sidebar, or use the bulk action toolbar to move multiple calls at once.
+  </Accordion>
+</AccordionGroup>
+
+## Transcripts
+
+<AccordionGroup>
+  <Accordion title="Can I edit transcripts?">
+    Yes. Open a call's detail dialog and go to the Transcript tab. You can:
+    - Edit text inline
+    - Fix speaker names
+    - Delete segments
+    - Trim before/after sections
+  </Accordion>
+
+  <Accordion title="Can I export transcripts?">
+    Yes. Select calls and use the Download/Export button to export as:
+    - PDF
+    - DOCX (Word)
+    - ZIP (for multiple calls)
+  </Accordion>
+
+  <Accordion title="Can I re-sync a call from Fathom?">
+    Yes. Open the call detail and click the re-sync option to pull the latest version from Fathom.
+  </Accordion>
+
+  <Accordion title="What if a speaker is mislabeled?">
+    Open the call detail, go to Transcript, and click on the speaker name to change it. You can also use the Change Speaker dialog for bulk updates.
+  </Accordion>
+</AccordionGroup>
+
+## Account & Settings
+
+<AccordionGroup>
+  <Accordion title="How do I change my password?">
+    Go to Settings > Account and use the Change Password section.
+  </Accordion>
+
+  <Accordion title="How do I switch between light and dark mode?">
+    Click the theme toggle in the top bar, or go to Settings > Account to set your preference.
+  </Accordion>
+
+  <Accordion title="How do I disconnect Fathom?">
+    Go to Settings > Integrations and click Disconnect on the Fathom connection. Your existing synced calls will remain in CallVault.
+  </Accordion>
+
+  <Accordion title="Can I add team members?">
+    Team features are available on certain plans. Go to Settings > Users (if visible) to manage team access.
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Calls aren't syncing automatically">
+    1. Check that your webhook is configured correctly in Fathom
+    2. Verify the Webhook Secret matches in Settings > Integrations
+    3. Try clicking Test Connection to verify the API key
+    4. Use manual sync as a fallback
+  </Accordion>
+
+  <Accordion title="AI Chat is slow or not responding">
+    - Complex queries take longer to process
+    - Large libraries require more search time
+    - Try narrowing your search with filters
+    - Check your internet connection
+  </Accordion>
+
+  <Accordion title="I see 'Invalid API Key' errors">
+    1. Go to Settings > Integrations
+    2. Click Edit on the Fathom connection
+    3. Regenerate your API key in Fathom
+    4. Update it in CallVault
+    5. Click Test Connection to verify
+  </Accordion>
+
+  <Accordion title="Indexing is stuck or failing">
+    1. Refresh the page
+    2. Check the status in Settings > AI
+    3. Try triggering index again
+    4. If it persists, try with fewer calls selected
+  </Accordion>
+</AccordionGroup>
+
+## Data & Privacy
+
+<AccordionGroup>
+  <Accordion title="Where is my data stored?">
+    CallVault uses Supabase for secure cloud storage. Your transcripts and metadata are stored encrypted at rest.
+  </Accordion>
+
+  <Accordion title="Can I delete my data?">
+    Yes. You can delete individual calls from the call detail dialog, or contact support for full account deletion.
+  </Accordion>
+
+  <Accordion title="Who can see my transcripts?">
+    Only you and any team members you've explicitly granted access to. CallVault staff do not access customer transcripts.
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Still have questions?" icon="envelope" href="https://app.callvaultai.com">
+  Log in to CallVault and use the AI Chat to ask questions about your specific setup.
+</Card>

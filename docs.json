@@ -17,8 +17,10 @@
             "group": "Getting Started",
             "pages": [
               "index",
+              "why-callvault",
               "quickstart",
-              "connecting-fathom"
+              "connecting-fathom",
+              "coming-soon"
             ]
           },
           {
